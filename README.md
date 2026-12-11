@@ -10,8 +10,8 @@ The extension itself is not part of this project.
 
 Your project needs an app target and a Wallet extension target.
 
-1. Drag `IssuerProvisioning.xcodeproj` into your Xcode project or workspace.
-2. In the **app** target, under General > Frameworks, Libraries, and Embedded Content, add `IssuerProvisioning.framework` and choose **Embed & Sign**.
+1. Drag `IssuerProvisioning.xcframework` (signed binary) or `IssuerProvisioning.xcodeproj` (sources) into your Xcode project.
+2. In the **app** target, under General > Frameworks, Libraries, and Embedded Content, add the framework and choose **Embed & Sign**.
 3. In the **extension** target, add the same framework and choose **Do Not Embed**. The extension uses the copy embedded in the app.
 
 ## Use
@@ -38,7 +38,26 @@ Before you integrate:
 - The extension needs the Wallet capability and Apple's provisioning entitlement.
 - The extension's App ID must be listed in the `associatedApplicationIdentifiers` of your passes. Without it, PassKit hides your existing cards and the framework reports them as available to add. The framework cannot detect this.
 
-Requirements: iOS 15 or later, Swift 6. Developed with Xcode 27.3 beta 2.
+Requirements:
+
+- iOS 15 or later. Developed with Xcode 27.3 beta 2.
+- Swift only. The framework cannot be called from Objective-C.
+- The binary needs the Xcode version it was built with, or a newer one.
+- The binary does not support apps that enable pointer authentication (`arm64e`) yet.
+
+## If a card is missing or offered twice
+
+The framework ignores entries it cannot use and says why in the device log. Open the Console app and filter by the subsystem `com.nihedmajdoub.IssuerProvisioning`. For example:
+
+```
+1 of 4 entries ignored: as long as a full card number. Pass only the last digits.
+```
+
+If there is no message, check the entitlement and `associatedApplicationIdentifiers`.
+
+## Privacy
+
+The framework collects and stores no data and does not use the network. Its log messages contain counts, never digits or identifiers. It includes a privacy manifest that says the same.
 
 ## Rules
 
@@ -82,7 +101,8 @@ The exercise leaves these cases open:
 - **Deactivated pass:** the card can be added again, because PassKit cannot reactivate such a pass.
 - **Several passes with the same digits:** one active pass is enough for the card to be present. The Watch value is true if any of the active passes can be added.
 - **Two cards with the same digits:** they cannot be told apart with this input, so they count as one.
-- **Input:** surrounding spaces are removed. Duplicates, empty values and values with anything other than 0 to 9 are ignored.
+- **Input:** surrounding spaces are removed and duplicates are ignored. Empty values, values with anything other than 0 to 9, and values of 12 digits or more (a full card number) are ignored with a message in the log. Otherwise they would look like cards missing from Wallet.
+- **Fewer than four digits:** the value is used, with a message in the log, because a leading zero may have been lost (`0123` stored as a number becomes `123`).
 - **Matching is exact:** `51234` does not match `1234`. Apple says the suffix usually has four or five digits and varies by issuer.
 - **Empty list or pass library unavailable:** nothing can be added.
 - **Empty `primaryAccountIdentifier`:** the card is present on the iPhone and the Watch is not checked.
@@ -91,7 +111,8 @@ The exercise leaves these cases open:
 
 | Type | Role |
 |---|---|
-| `ProvisioningStatusProvider` | The only public type. Cleans the input and builds the status |
+| `ProvisioningStatusProvider` | The only public type. Builds the status and logs the input problems |
+| `ValidatedLastDigits` | Cleans the input and describes what is wrong with it |
 | `ProvisioningEvaluator` | The rules, without PassKit |
 | `PassLibraryReading` | Internal protocol, replaced by a fake in the tests |
 | `PassKitLibrary` | Calls `PKPassLibrary`, without any rule |
@@ -122,7 +143,7 @@ These tests use a fake library, so they do **not** prove how fast PassKit answer
 | Passes are read with the type `.secureElement` | `activationStates` |
 | The customer chooses `requiresAuthentication` | Every scenario runs with `true` and `false` |
 | Answer within 100 ms | `answersWithinWalletLimit`, `detectsSlowAnswer`, `stopsAtFirstAddableCard` |
-| Cases left open by the exercise | `specialPasses`, `inputAndAvailability` |
+| Cases left open by the exercise | `specialPasses`, `inputAndAvailability`, `ValidatedLastDigitsTests` |
 
 Open `IssuerProvisioning.xcodeproj` and press `Cmd+U` with an iOS 17 or later simulator, or run:
 
@@ -139,3 +160,18 @@ Version numbers follow [Semantic Versioning](https://semver.org):
 - **Major:** a change that breaks the public API or changes the rules above.
 - **Minor:** an addition that does not affect existing code.
 - **Patch:** a bug fix.
+
+## Release
+
+1. Set `MARKETING_VERSION`, describe the version in `CHANGELOG.md`, commit, and tag the commit with the version number.
+2. Run the script with your signing certificate:
+
+```bash
+Scripts/build-xcframework.sh --identity "<certificate name or SHA-1>"
+```
+
+The script runs the tests, builds for devices and simulators, checks the result, signs it, and writes the XCFramework, a ZIP and its SHA-256 checksum to `build/release/<version>`. It refuses a beta Xcode, uncommitted changes, a missing tag and a version that was already built.
+
+Sign every version with the same team: Xcode stops a customer's build when the signer changes.
+
+To try the script without releasing anything, use `--rehearsal`.
