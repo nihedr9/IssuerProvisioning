@@ -30,7 +30,9 @@ public final class ProvisioningStatusProvider {
     ///   - lastDigits: The last digits of each card the issuer can provision, in the same format as
     ///     `PKSecureElementPass.primaryAccountNumberSuffix`. Surrounding spaces are removed.
     ///     Duplicates and entries that are not made of the digits 0 to 9 are ignored.
-    ///   - requiresAuthentication: Copied to the returned status without any change.
+    ///   - requiresAuthentication: Whether the user must log in before adding a card. Copied to the
+    ///     returned status without any change. When it is `true`, Apple requires the app to provide
+    ///     a `PKIssuerProvisioningExtensionAuthorizationProviding` UI extension.
     /// - Returns: A status whose availability values are true when at least one card can be added.
     public func status(
         forLastDigits lastDigits: [String],

@@ -6,6 +6,14 @@ It compares the last digits of the issuer's cards with the passes already in Wal
 
 The extension itself is not part of this project.
 
+## Install
+
+Your project needs an app target and a Wallet extension target.
+
+1. Drag `IssuerProvisioning.xcodeproj` into your Xcode project or workspace.
+2. In the **app** target, under General > Frameworks, Libraries, and Embedded Content, add `IssuerProvisioning.framework` and choose **Embed & Sign**.
+3. In the **extension** target, add the same framework and choose **Do Not Embed**. The extension uses the copy embedded in the app.
+
 ## Use
 
 ```swift
@@ -26,6 +34,7 @@ Before you integrate:
 
 - Keep one provider as a property of the handler, as above. Do not create one per call.
 - Read the card list from a local cache, for example an App Group. Your own code shares Wallet's 100 ms limit.
+- Choose `requiresAuthentication` for each call. When it is `true`, Apple requires your app to also provide a login UI extension (`PKIssuerProvisioningExtensionAuthorizationProviding`).
 - The extension needs the Wallet capability and Apple's provisioning entitlement.
 - The extension's App ID must be listed in the `associatedApplicationIdentifiers` of your passes. Without it, PassKit hides your existing cards and the framework reports them as available to add. The framework cannot detect this.
 
@@ -120,3 +129,13 @@ Open `IssuerProvisioning.xcodeproj` and press `Cmd+U` with an iOS 17 or later si
 ```bash
 xcodebuild test -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
+
+## Versions
+
+The current version is 1.0.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+Version numbers follow [Semantic Versioning](https://semver.org):
+
+- **Major:** a change that breaks the public API or changes the rules above.
+- **Minor:** an addition that does not affect existing code.
+- **Patch:** a bug fix.
