@@ -43,7 +43,7 @@ Requirements:
 - iOS 15 or later. Developed with Xcode 27.3 beta 2.
 - Swift only. The framework cannot be called from Objective-C.
 - The binary needs the Xcode version it was built with, or a newer one.
-- The binary does not support apps that enable pointer authentication (`arm64e`) yet.
+- Apps that enable pointer authentication (`arm64e`) are supported.
 
 ## If a card is missing or offered twice
 

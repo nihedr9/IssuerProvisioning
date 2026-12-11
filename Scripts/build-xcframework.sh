@@ -133,7 +133,8 @@ check_slice() {
     ls "$framework/Modules/$NAME.swiftmodule/"*.swiftinterface > /dev/null || fail "$slice has no Swift interface"
     [ -d "$folder/dSYMs/$NAME.framework.dSYM" ] || fail "$slice has no debug symbols"
 }
-check_slice ios-arm64 arm64
+# Apps that enable pointer authentication need arm64e.
+check_slice ios-arm64_arm64e arm64 arm64e
 check_slice ios-arm64_x86_64-simulator arm64 x86_64
 if grep -rqaF "$HOME" "$xcframework"; then fail "the XCFramework contains the path $HOME"; fi
 
