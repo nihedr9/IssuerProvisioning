@@ -15,6 +15,7 @@
 		EB19470F7AD58D78C9559E8A /* FakePassLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4620DCA13BEEFD54A69E27DB /* FakePassLibrary.swift */; };
 		F3ED8E84F8CAF25196F4B071 /* PassLibraryReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163BDA3B7608E8D011FE3CA9 /* PassLibraryReading.swift */; };
 		FB9AD3D6C8BE9DD0F4DD6B0B /* ProvisioningEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2644BBD978A1F7141F70AAC /* ProvisioningEvaluator.swift */; };
+		FCEB66C56456ACCD4A01FCE2 /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D2759E9B325444A175D4DF /* PerformanceTests.swift */; };
 		FF4271B5F1C5F4918DEE58C4 /* PassKitLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2DD82CAE462DF6D9294B21 /* PassKitLibrary.swift */; };
 /* End PBXBuildFile section */
 
@@ -47,6 +48,7 @@
 		163BDA3B7608E8D011FE3CA9 /* PassLibraryReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassLibraryReading.swift; sourceTree = "<group>"; };
 		19B6917FF698C6F820B5E7C4 /* IssuerProvisioningTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IssuerProvisioningTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4620DCA13BEEFD54A69E27DB /* FakePassLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakePassLibrary.swift; sourceTree = "<group>"; };
+		52D2759E9B325444A175D4DF /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 		5B65C793559C7FC0E9FFC2F4 /* PassKitLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassKitLibraryTests.swift; sourceTree = "<group>"; };
 		92EF6622098B3E1FC37E8812 /* ProvisioningStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisioningStatusTests.swift; sourceTree = "<group>"; };
 		B2644BBD978A1F7141F70AAC /* ProvisioningEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisioningEvaluator.swift; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 			children = (
 				4620DCA13BEEFD54A69E27DB /* FakePassLibrary.swift */,
 				5B65C793559C7FC0E9FFC2F4 /* PassKitLibraryTests.swift */,
+				52D2759E9B325444A175D4DF /* PerformanceTests.swift */,
 				92EF6622098B3E1FC37E8812 /* ProvisioningStatusTests.swift */,
 			);
 			path = IssuerProvisioningTests;
@@ -197,6 +200,7 @@
 			files = (
 				EB19470F7AD58D78C9559E8A /* FakePassLibrary.swift in Sources */,
 				29583E9114FE22C9B4EF8A32 /* PassKitLibraryTests.swift in Sources */,
+				FCEB66C56456ACCD4A01FCE2 /* PerformanceTests.swift in Sources */,
 				24BB74D27462346A2D92D1AC /* ProvisioningStatusTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
