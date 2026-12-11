@@ -7,22 +7,28 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EA9AE63E68EEB4416D9B9444 /* ProvisioningStatusProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AEF60952290D2605288A34C /* ProvisioningStatusProvider.swift */; };
 		F3ED8E84F8CAF25196F4B071 /* PassLibraryReading.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163BDA3B7608E8D011FE3CA9 /* PassLibraryReading.swift */; };
 		FB9AD3D6C8BE9DD0F4DD6B0B /* ProvisioningEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2644BBD978A1F7141F70AAC /* ProvisioningEvaluator.swift */; };
+		FF4271B5F1C5F4918DEE58C4 /* PassKitLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB2DD82CAE462DF6D9294B21 /* PassKitLibrary.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0AEF60952290D2605288A34C /* ProvisioningStatusProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisioningStatusProvider.swift; sourceTree = "<group>"; };
 		163BDA3B7608E8D011FE3CA9 /* PassLibraryReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassLibraryReading.swift; sourceTree = "<group>"; };
 		B2644BBD978A1F7141F70AAC /* ProvisioningEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisioningEvaluator.swift; sourceTree = "<group>"; };
 		DB25AA3889098A26256DC0BC /* IssuerProvisioning.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = IssuerProvisioning.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB2DD82CAE462DF6D9294B21 /* PassKitLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassKitLibrary.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		221C5B7604A065DA01E40F0C /* IssuerProvisioning */ = {
 			isa = PBXGroup;
 			children = (
+				FB2DD82CAE462DF6D9294B21 /* PassKitLibrary.swift */,
 				163BDA3B7608E8D011FE3CA9 /* PassLibraryReading.swift */,
 				B2644BBD978A1F7141F70AAC /* ProvisioningEvaluator.swift */,
+				0AEF60952290D2605288A34C /* ProvisioningStatusProvider.swift */,
 			);
 			path = IssuerProvisioning;
 			sourceTree = "<group>";
@@ -101,8 +107,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FF4271B5F1C5F4918DEE58C4 /* PassKitLibrary.swift in Sources */,
 				F3ED8E84F8CAF25196F4B071 /* PassLibraryReading.swift in Sources */,
 				FB9AD3D6C8BE9DD0F4DD6B0B /* ProvisioningEvaluator.swift in Sources */,
+				EA9AE63E68EEB4416D9B9444 /* ProvisioningStatusProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
