@@ -151,6 +151,8 @@ Open `IssuerProvisioning.xcodeproj` and press `Cmd+U` with an iOS 17 or later si
 xcodebuild test -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
+GitHub Actions runs the tests and rehearses the release on two major versions of Xcode, for every push to `main` and every pull request. See [ci.yml](.github/workflows/ci.yml).
+
 ## Versions
 
 The current version is 1.0.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).

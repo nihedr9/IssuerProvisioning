@@ -100,6 +100,7 @@ sign "$work/probe" 2> "$work/sign.log" || { cat "$work/sign.log" >&2; fail "cann
 
 step "Running the tests"
 xcode test test -destination "$TEST_DESTINATION"
+grep "Test run with" "$work/test.log" || fail "no test was run"
 
 step "Building for devices and simulators"
 # SKIP_INSTALL stays YES in the project, so that customers who use the sources can archive their app.
