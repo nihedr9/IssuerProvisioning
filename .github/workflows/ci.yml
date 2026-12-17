@@ -37,3 +37,9 @@ jobs:
       # The release script, without the release: tests, device and simulator builds, and content checks.
       - name: Test, build and check the XCFramework
         run: Scripts/build-xcframework.sh --rehearsal
+
+      # The sample uses the framework as a customer does: embedded in an app, with the public API only.
+      - name: Build the sample app
+        run: >
+          xcodebuild build -quiet -project Sample/IssuerSample.xcodeproj -scheme IssuerSample
+          -destination "generic/platform=iOS Simulator"

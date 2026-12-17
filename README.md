@@ -45,6 +45,15 @@ Requirements:
 - The binary needs the Xcode version it was built with, or a newer one.
 - Apps that enable pointer authentication (`arm64e`) are supported.
 
+## Sample app
+
+`Sample/IssuerSample.xcodeproj` is a small app that embeds the framework from its sources. Enter the last digits of some cards to see the status the framework returns.
+
+1. Close `IssuerProvisioning.xcodeproj` if it is open. Xcode loads a project in one window at a time.
+2. Open `Sample/IssuerSample.xcodeproj` and run it in a simulator. For a device, first choose your team under Signing & Capabilities.
+
+The app has no Wallet extension, because an extension needs Apple's entitlement. Without the entitlement, PassKit shows no card to the app either: valid digits always count as a card to add, and the Watch is never checked. The other rules are covered by the [tests](#tests).
+
 ## If a card is missing or offered twice
 
 The framework ignores entries it cannot use and says why in the device log. Open the Console app and filter by the subsystem `com.nihedmajdoub.IssuerProvisioning`. For example:
@@ -151,7 +160,7 @@ Open `IssuerProvisioning.xcodeproj` and press `Cmd+U` with an iOS 17 or later si
 xcodebuild test -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-GitHub Actions runs the tests and rehearses the release on two major versions of Xcode, for every push to `main` and every pull request. See [ci.yml](.github/workflows/ci.yml).
+GitHub Actions runs the tests, rehearses the release and builds the sample app on two major versions of Xcode, for every push to `main` and every pull request. See [ci.yml](.github/workflows/ci.yml).
 
 ## Versions
 
