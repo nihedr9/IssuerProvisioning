@@ -128,6 +128,14 @@ The exercise leaves these cases open:
 
 The API is synchronous because the PassKit calls it uses are synchronous. The provider is not `Sendable` because a `PKPassLibrary` instance must stay on a single thread.
 
+### Why a dynamic framework in an XCFramework
+
+- **XCFramework:** Apple's format for distributing a binary. One bundle covers devices and simulators, and it can be signed.
+- **Dynamic:** the app embeds one copy and its extension uses the same one. It is also what Xcode creates by default.
+- **The cost:** the system loads the framework when the process starts, and a customer who forgets to embed it gets a crash at launch. A static framework avoids both, because the code is copied into every target that uses it.
+
+For a framework this small, both work. Switching to static would not change the code or the public API.
+
 ## The 100 ms limit
 
 Almost all the time is spent in PassKit, so the framework limits the calls:
