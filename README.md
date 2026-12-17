@@ -131,10 +131,10 @@ The API is synchronous because the PassKit calls it uses are synchronous. The pr
 ### Why a dynamic framework in an XCFramework
 
 - **XCFramework:** Apple's format for distributing a binary. One bundle covers devices and simulators, and it can be signed.
-- **Dynamic:** the app embeds one copy and its extension uses the same one. It is also what Xcode creates by default.
-- **The cost:** the system loads the framework when the process starts, and a customer who forgets to embed it gets a crash at launch. A static framework avoids both, because the code is copied into every target that uses it.
+- **Dynamic:** an issuer SDK tends to grow and serve the app, the Wallet extension and the login UI extension. They can then share the copy embedded in the app, without any change to the customer's embedding setup. The framework also keeps its own name in crash reports, and its own debug symbols.
+- **The cost:** today only the Wallet extension calls the framework. For this use alone, a static framework would be smaller, would have nothing to load at launch, and could not crash because a customer forgot to embed it.
 
-For a framework this small, both work. Switching to static would not change the code or the public API.
+Switching to static would not change the code or the public API, only how customers add the framework. If launch time became a problem, it could also be built as a mergeable library, so that each customer chooses whether to merge it into their own binary.
 
 ## The 100 ms limit
 
