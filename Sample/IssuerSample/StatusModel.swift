@@ -14,7 +14,7 @@ final class StatusModel: ObservableObject {
     @Published var requiresAuthentication = true { didSet { status = nil } }
     @Published private(set) var status: PKIssuerProvisioningExtensionStatus?
 
-    private let provider = ProvisioningStatusProvider()
+    private let provider = ProvisioningStatusProvider(logLevel: .debug)
 
     func getStatus() {
         status = provider.status(

@@ -45,7 +45,7 @@ struct StatusView: View {
             Without Apple's entitlement, PassKit does not show any card to this app. Valid digits \
             therefore always count as a card to add, and the Watch is never checked.
 
-            Digits the framework cannot use are ignored. The Xcode console says why.
+            Digits the framework cannot use are ignored. The Xcode console shows why, and each step.
             """)
         }
     }

@@ -34,7 +34,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The release script, without the release: tests, device and simulator builds, and content checks.
+      # The release script, without the release: tests, builds, documentation and content checks.
       - name: Test, build and check the XCFramework
         run: Scripts/build-xcframework.sh --rehearsal
 
@@ -43,3 +43,9 @@ jobs:
         run: >
           xcodebuild build -quiet -project Sample/IssuerSample.xcodeproj -scheme IssuerSample
           -destination "generic/platform=iOS Simulator"
+
+      # Customers who add the framework by its URL get the Swift package, not the Xcode project.
+      - name: Build the Swift package
+        run: >
+          swift build -Xswiftc -warnings-as-errors
+          --triple arm64-apple-ios15.0 --sdk "$(xcrun --sdk iphoneos --show-sdk-path)"

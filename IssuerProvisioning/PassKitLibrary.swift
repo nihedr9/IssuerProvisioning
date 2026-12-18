@@ -1,4 +1,4 @@
-import PassKit
+internal import PassKit
 
 /// Connects the framework to `PKPassLibrary`. It contains no decision rules.
 struct PassKitLibrary: PassLibraryReading {

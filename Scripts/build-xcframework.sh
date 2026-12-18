@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Builds, signs and packages IssuerProvisioning.xcframework from the last commit.
+# Builds, signs and packages IssuerProvisioning.xcframework and its documentation from the last commit.
 
 set -euo pipefail
 
@@ -107,6 +107,10 @@ step "Building for devices and simulators"
 xcode device archive -destination "generic/platform=iOS" -archivePath "$work/device" SKIP_INSTALL=NO
 xcode simulator archive -destination "generic/platform=iOS Simulator" -archivePath "$work/simulator" SKIP_INSTALL=NO
 
+step "Building the documentation"
+"$work/source/Scripts/build-documentation.sh" "$work/documentation"
+documentation="$work/documentation/$NAME.doccarchive"
+
 # The result is copied to the output folder only when every check has passed.
 result="$work/result"
 mkdir "$result"
@@ -137,12 +141,13 @@ check_slice() {
 # Apps that enable pointer authentication need arm64e.
 check_slice ios-arm64_arm64e arm64 arm64e
 check_slice ios-arm64_x86_64-simulator arm64 x86_64
-if grep -rqaF "$HOME" "$xcframework"; then fail "the XCFramework contains the path $HOME"; fi
+if grep -rqaF "$HOME" "$xcframework" "$documentation"; then fail "the result contains the path $HOME"; fi
 
 step "Signing and packaging"
 sign "$xcframework" 2> /dev/null
 zip="$result/$NAME-$version.xcframework.zip"
 ditto -c -k --keepParent "$xcframework" "$zip"
+ditto -c -k --keepParent "$documentation" "$result/$NAME-$version.doccarchive.zip"
 
 # The customer receives the ZIP, so the signature is verified on an extracted copy.
 ditto -x -k "$zip" "$work/extracted"

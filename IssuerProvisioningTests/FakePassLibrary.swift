@@ -1,3 +1,4 @@
+import Dispatch
 import Foundation
 @testable import IssuerProvisioning
 
@@ -7,30 +8,49 @@ final class FakePassLibrary: PassLibraryReading {
     private let passes: [SecureElementPassSnapshot]
     private let addableIdentifiers: Set<String>
     private let readDelay: TimeInterval
+    private let readTime: DispatchTimeInterval
+    private let checkTime: DispatchTimeInterval
 
+    /// The time the provider sees. It only moves by `readTime` and `checkTime`, so the time budget is
+    /// tested without depending on the speed of the machine.
+    private(set) var now = DispatchTime(uptimeNanoseconds: 1_000_000_000)
     private(set) var readCount = 0
     private(set) var checkedIdentifiers: [String] = []
 
+    /// - Parameters:
+    ///   - readDelay: Seconds really spent reading the passes.
+    ///   - readTime: Simulated time spent reading the passes.
+    ///   - checkTime: Simulated time spent on each Watch check.
     init(
         passes: [SecureElementPassSnapshot] = [],
         addableIdentifiers: Set<String> = [],
         isAvailable: Bool = true,
-        readDelay: TimeInterval = 0
+        readDelay: TimeInterval = 0,
+        readTime: DispatchTimeInterval = .milliseconds(0),
+        checkTime: DispatchTimeInterval = .milliseconds(0)
     ) {
         self.passes = passes
         self.addableIdentifiers = addableIdentifiers
         self.isAvailable = isAvailable
         self.readDelay = readDelay
+        self.readTime = readTime
+        self.checkTime = checkTime
+    }
+
+    func makeProvider(log: StatusLog = StatusLog(level: .off)) -> ProvisioningStatusProvider {
+        ProvisioningStatusProvider(library: self, now: { self.now }, log: log)
     }
 
     func secureElementPasses() -> [SecureElementPassSnapshot] {
         readCount += 1
+        now = now + readTime
         if readDelay > 0 { Thread.sleep(forTimeInterval: readDelay) }
         return passes
     }
 
     func canAddPass(primaryAccountIdentifier: String) -> Bool {
         checkedIdentifiers.append(primaryAccountIdentifier)
+        now = now + checkTime
         return addableIdentifiers.contains(primaryAccountIdentifier)
     }
 }

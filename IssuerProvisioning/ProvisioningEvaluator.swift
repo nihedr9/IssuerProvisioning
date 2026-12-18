@@ -11,11 +11,13 @@ enum ProvisioningEvaluator {
     /// - Parameters:
     ///   - suffixes: The last digits of the issuer's cards.
     ///   - passes: The passes already on the device.
+    ///   - hasTimeLeft: Asked before each Watch check. When it is false, no other check starts.
     ///   - canAddToWatch: Receives the account identifier of a card that is present on the device.
     ///     It can be slow, so it is called as few times as possible.
     static func evaluate(
         suffixes: Set<String>,
         passes: [SecureElementPassSnapshot],
+        hasTimeLeft: () -> Bool,
         canAddToWatch: (String) -> Bool
     ) -> ProvisioningAvailability {
         let presentPasses = passes.filter { pass in
@@ -23,12 +25,13 @@ enum ProvisioningEvaluator {
         }
         let presentSuffixes = Set(presentPasses.map(\.primaryAccountNumberSuffix))
 
-        // Passes are checked in order, once per account, until one can be added.
+        // Passes are checked in order, once per account, until one can be added or time runs out.
+        var onWatch = false
         var checkedIdentifiers: Set<String> = []
-        let onWatch = presentPasses.contains { pass in
-            let identifier = pass.primaryAccountIdentifier
-            guard !identifier.isEmpty, checkedIdentifiers.insert(identifier).inserted else { return false }
-            return canAddToWatch(identifier)
+        for identifier in presentPasses.map(\.primaryAccountIdentifier) where !onWatch {
+            guard !identifier.isEmpty, checkedIdentifiers.insert(identifier).inserted else { continue }
+            guard hasTimeLeft() else { break }
+            onWatch = canAddToWatch(identifier)
         }
 
         return ProvisioningAvailability(

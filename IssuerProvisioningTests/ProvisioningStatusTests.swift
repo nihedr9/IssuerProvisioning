@@ -87,6 +87,9 @@ struct ProvisioningStatusTests {
         Scenario(name: "Surrounding spaces",
                  lastDigits: [" 1111\n"], passes: [.cardA],
                  onDevice: false, onWatch: false, checked: ["A"]),
+        Scenario(name: "The leading zero matters",
+                 lastDigits: ["0123"], passes: [.pass("123", id: "B"), .pass("0123", id: "A")], addable: ["B"],
+                 onDevice: false, onWatch: false, checked: ["A"]),
         Scenario(name: "No partial match",
                  lastDigits: ["51111"], passes: [.cardA], addable: ["A"],
                  onDevice: true, onWatch: false),
@@ -106,7 +109,7 @@ struct ProvisioningStatusTests {
                 addableIdentifiers: scenario.addable,
                 isAvailable: scenario.isAvailable
             )
-            let status = ProvisioningStatusProvider(library: library).status(
+            let status = library.makeProvider().status(
                 forLastDigits: scenario.lastDigits,
                 requiresAuthentication: requiresAuthentication
             )

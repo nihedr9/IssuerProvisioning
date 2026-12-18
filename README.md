@@ -10,6 +10,12 @@ The extension itself is not part of this project.
 
 Your project needs an app target and a Wallet extension target.
 
+### Swift Package Manager
+
+In Xcode, choose File > Add Package Dependencies, enter the URL of this repository and choose version 1.0.0 or later. Add the `IssuerProvisioning` library to the extension target, and to the app target if the app calls it too. Xcode chooses how to link it.
+
+### XCFramework or Xcode project
+
 1. Drag `IssuerProvisioning.xcframework` (signed binary) or `IssuerProvisioning.xcodeproj` (sources) into your Xcode project.
 2. In the **app** target, under General > Frameworks, Libraries, and Embedded Content, add the framework and choose **Embed & Sign**.
 3. In the **extension** target, add the same framework and choose **Do Not Embed**. The extension uses the copy embedded in the app.
@@ -45,6 +51,15 @@ Requirements:
 - The binary needs the Xcode version it was built with, or a newer one.
 - Apps that enable pointer authentication (`arm64e`) are supported.
 
+## Documentation
+
+The framework has DocC documentation: how to integrate it, how the status is decided, the 100 ms limit and troubleshooting. To read it:
+
+- In Xcode, choose Product > Build Documentation.
+- Each release contains it as a `.doccarchive`, which opens in Xcode.
+- [docs.yml](.github/workflows/docs.yml) publishes it on GitHub Pages for each version tag. Enable it once in the repository: Settings > Pages > Source: GitHub Actions.
+- `Scripts/build-documentation.sh` builds it on your Mac.
+
 ## Sample app
 
 `Sample/IssuerSample.xcodeproj` is a small app that embeds the framework from its sources. Enter the last digits of some cards to see the status the framework returns.
@@ -62,11 +77,22 @@ The framework ignores entries it cannot use and says why in the device log. Open
 1 of 4 entries ignored: as long as a full card number. Pass only the last digits.
 ```
 
-If there is no message, check the entitlement and `associatedApplicationIdentifiers`.
+When Wallet is slow, the log can also say that some cards were not checked for the Apple Watch. See [The 100 ms limit](#the-100-ms-limit).
+
+You choose how much is written when you create the provider, for example `ProvisioningStatusProvider(logLevel: .debug)`:
+
+| Level | What it adds |
+|---|---|
+| `off` | Nothing is written |
+| `error` (default) | Problems, such as an ignored entry |
+| `info` | The answer to each call, and the time it took |
+| `debug` | The number of passes the extension can see, and each Watch check |
+
+If a card in Wallet is offered again and the `debug` level says `Passes this extension can see: 0`, check the entitlement and `associatedApplicationIdentifiers`. To see the levels `info` and `debug` in Console, choose Action > Include Info Messages and Action > Include Debug Messages. Start Console before you open Wallet, because iOS does not keep these messages.
 
 ## Privacy
 
-The framework collects and stores no data and does not use the network. Its log messages contain counts, never digits or identifiers. It includes a privacy manifest that says the same.
+The framework collects and stores no data and does not use the network. Its log messages contain counts, results and durations, never digits or identifiers. It includes a privacy manifest that says the same.
 
 ## Rules
 
@@ -120,7 +146,8 @@ The exercise leaves these cases open:
 
 | Type | Role |
 |---|---|
-| `ProvisioningStatusProvider` | The only public type. Builds the status and logs the input problems |
+| `ProvisioningStatusProvider` | The public API, with its nested `LogLevel`. Builds the status |
+| `StatusLog` | Writes the messages of the level chosen by the customer |
 | `ValidatedLastDigits` | Cleans the input and describes what is wrong with it |
 | `ProvisioningEvaluator` | The rules, without PassKit |
 | `PassLibraryReading` | Internal protocol, replaced by a fake in the tests |
@@ -128,26 +155,31 @@ The exercise leaves these cases open:
 
 The API is synchronous because the PassKit calls it uses are synchronous. The provider is not `Sendable` because a `PKPassLibrary` instance must stay on a single thread.
 
+PassKit is an internal import everywhere except in the file of the public API, which returns Apple's status type. A type of our own would hide PassKit completely, but customers would have to convert it, and they need PassKit anyway to subclass `PKIssuerProvisioningExtensionHandler`.
+
 ### Why a dynamic framework in an XCFramework
 
 - **XCFramework:** Apple's format for distributing a binary. One bundle covers devices and simulators, and it can be signed.
 - **Dynamic:** an issuer SDK tends to grow and serve the app, the Wallet extension and the login UI extension. They can then share the copy embedded in the app, without any change to the customer's embedding setup. The framework also keeps its own name in crash reports, and its own debug symbols.
 - **The cost:** today only the Wallet extension calls the framework. For this use alone, a static framework would be smaller, would have nothing to load at launch, and could not crash because a customer forgot to embed it.
 
-Switching to static would not change the code or the public API, only how customers add the framework. If launch time became a problem, it could also be built as a mergeable library, so that each customer chooses whether to merge it into their own binary.
+Customers who use the Swift package get a static link by default, because Xcode chooses it for them. Switching the XCFramework to static would not change the code or the public API, only how customers add the framework. If launch time became a problem, it could also be built as a mergeable library, so that each customer chooses whether to merge it into their own binary.
 
 ## The 100 ms limit
 
 Almost all the time is spent in PassKit, so the framework limits the calls:
 
 - the pass library is read once, and not at all without valid input;
-- the Watch check runs once per account, only for present cards, and stops at the first `true`.
+- the Watch check runs once per account, only for present cards, and stops at the first `true`;
+- no Watch check starts after 50 ms. The other 50 ms are for the check in progress and for the customer's own code.
 
-The tests check these call counts, and that the completion handler is called within 100 ms with 100 cards in the worst case.
+When the 50 ms are used, the Watch value can be `false` although a card could be added, and the log says so. This is the better of two imperfect answers: after 100 ms, Wallet would not offer the issuer at all. The value for the iPhone or iPad is not affected.
+
+The tests check these call counts, that the Watch checks stop in time, and that the completion handler is called within 100 ms with 100 cards in the worst case. That test keeps the fastest of five attempts, because a busy machine can pause it.
 
 A second test uses a slow fake to confirm that the time check can fail.
 
-These tests use a fake library, so they do **not** prove how fast PassKit answers on a real device. That needs a device with the entitlement and real cards. There is no timeout, because PassKit calls cannot be cancelled. If measurements showed slow Watch checks, the next step would be to stop checking once a time budget is used.
+These tests use a fake library, so they do **not** prove how fast PassKit answers on a real device. That needs a device with the entitlement and real cards. A PassKit call cannot be interrupted either, so a single slow call can still make the answer late.
 
 ## Tests
 
@@ -159,7 +191,9 @@ These tests use a fake library, so they do **not** prove how fast PassKit answer
 | iPhone and Watch values are separate | `mainRules`: "One absent, one present..." |
 | Passes are read with the type `.secureElement` | `activationStates` |
 | The customer chooses `requiresAuthentication` | Every scenario runs with `true` and `false` |
-| Answer within 100 ms | `answersWithinWalletLimit`, `detectsSlowAnswer`, `stopsAtFirstAddableCard` |
+| Answer within 100 ms | `answersWithinWalletLimit`, `stopsWhenOutOfTime`, `detectsSlowAnswer`, `stopsAtFirstAddableCard` |
+| Last digits are strings: `0123` is not `123` | `inputAndAvailability`: "The leading zero matters" |
+| Log levels, and no digits in any message | `StatusLogTests` |
 | Cases left open by the exercise | `specialPasses`, `inputAndAvailability`, `ValidatedLastDigitsTests` |
 
 Open `IssuerProvisioning.xcodeproj` and press `Cmd+U` with an iOS 17 or later simulator, or run:
@@ -168,7 +202,7 @@ Open `IssuerProvisioning.xcodeproj` and press `Cmd+U` with an iOS 17 or later si
 xcodebuild test -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-GitHub Actions runs the tests, rehearses the release and builds the sample app on two major versions of Xcode, for every push to `main` and every pull request. See [ci.yml](.github/workflows/ci.yml).
+GitHub Actions runs the tests, rehearses the release, and builds the Swift package and the sample app on two major versions of Xcode, for every push to `main` and every pull request. See [ci.yml](.github/workflows/ci.yml).
 
 ## Versions
 
@@ -189,7 +223,9 @@ Version numbers follow [Semantic Versioning](https://semver.org):
 Scripts/build-xcframework.sh --identity "<certificate name or SHA-1>"
 ```
 
-The script runs the tests, builds for devices and simulators, checks the result, signs it, and writes the XCFramework, a ZIP and its SHA-256 checksum to `build/release/<version>`. It refuses a beta Xcode, uncommitted changes, a missing tag and a version that was already built.
+3. Push the commit and the tag. Swift Package Manager finds the new version by its tag, and [docs.yml](.github/workflows/docs.yml) publishes its documentation.
+
+The script runs the tests, builds for devices and simulators, checks the result, signs it, and writes the XCFramework, a ZIP with its SHA-256 checksum, and the documentation to `build/release/<version>`. It refuses a beta Xcode, uncommitted changes, a missing tag and a version that was already built.
 
 Sign every version with the same team: Xcode stops a customer's build when the signer changes.
 

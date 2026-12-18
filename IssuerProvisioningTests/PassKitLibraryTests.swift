@@ -1,3 +1,4 @@
+import Dispatch
 import PassKit
 import Testing
 @testable import IssuerProvisioning
@@ -13,7 +14,12 @@ struct PassKitLibraryTests {
     ])
     func activationStates(state: PKSecureElementPass.PassActivationState, isAbsent: Bool) {
         let library = StubPKPassLibrary(pass: StubPass(StubSecureElementPass(state: state)))
-        let provider = ProvisioningStatusProvider(library: PassKitLibrary(library: library))
+        let start = DispatchTime.now()
+        let provider = ProvisioningStatusProvider(
+            library: PassKitLibrary(library: library),
+            now: { start },
+            log: StatusLog(level: .off)
+        )
 
         let status = provider.status(forLastDigits: ["1111"], requiresAuthentication: false)
 
