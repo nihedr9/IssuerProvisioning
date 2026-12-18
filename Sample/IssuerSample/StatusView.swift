@@ -2,13 +2,15 @@ import SwiftUI
 
 struct StatusView: View {
     @StateObject private var model = StatusModel()
+    @FocusState private var isEditingDigits: Bool
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 inputSection
                 Section {
                     Button("Get status") { model.getStatus() }
+                        .buttonStyle(.borderless)
                         .disabled(model.isWorking)
                     if model.isWorking {
                         ProgressView()
@@ -18,15 +20,19 @@ struct StatusView: View {
                     resultSection(status)
                 }
             }
+            // A tap outside the text field, or a scroll, hides the keyboard. The tap gesture is
+            // simultaneous so that the button and the toggle still receive their taps.
+            .simultaneousGesture(TapGesture().onEnded { isEditingDigits = false })
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Issuer sample")
         }
-        .navigationViewStyle(.stack)
     }
 
     private var inputSection: some View {
         Section {
             TextField("Last digits", text: $model.lastDigits, prompt: Text("1234, 5678"))
                 .keyboardType(.numbersAndPunctuation)
+                .focused($isEditingDigits)
                 .onSubmit { model.getStatus() }
             Toggle("Requires authentication", isOn: $model.requiresAuthentication)
         } header: {

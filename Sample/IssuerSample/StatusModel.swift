@@ -17,9 +17,14 @@ final class StatusModel: ObservableObject {
         let requiresAuthentication: Bool
     }
 
-    // A change to the input hides the previous answer, which no longer matches it.
-    @Published var lastDigits = "1234, 5678" { didSet { inputChanged() } }
-    @Published var requiresAuthentication = true { didSet { inputChanged() } }
+    // A change to the input hides the previous answer, which no longer matches it. The text field also
+    // writes its unchanged text when it loses focus, which must not count as a change.
+    @Published var lastDigits = "1234, 5678" {
+        didSet { if lastDigits != oldValue { inputChanged() } }
+    }
+    @Published var requiresAuthentication = true {
+        didSet { if requiresAuthentication != oldValue { inputChanged() } }
+    }
     @Published private(set) var status: Status?
     @Published private(set) var isWorking = false
 
