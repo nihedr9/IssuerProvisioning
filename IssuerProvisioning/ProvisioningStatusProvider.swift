@@ -83,21 +83,21 @@ public final class ProvisioningStatusProvider: Sendable {
         requestedAt: DispatchTime? = nil
     ) -> PKIssuerProvisioningExtensionStatus {
         let start = requestedAt ?? now()
-        let availability = log.interval("Status") {
+        let answer = log.interval("Status") {
             availability(forLastDigits: lastDigits, deadline: start + watchCheckBudget)
         }
 
         let end = now()
         let duration = milliseconds(from: start, to: end)
-        log.record(.answered(milliseconds: duration, onDevice: availability.onDevice, onWatch: availability.onWatch))
+        log.record(.answered(milliseconds: duration, onDevice: answer.onDevice, onWatch: answer.onWatch))
         if end >= start + Self.walletLimit {
             log.record(.late(milliseconds: duration))
         }
 
         let status = PKIssuerProvisioningExtensionStatus()
         status.requiresAuthentication = requiresAuthentication
-        status.passEntriesAvailable = availability.onDevice
-        status.remotePassEntriesAvailable = availability.onWatch
+        status.passEntriesAvailable = answer.onDevice
+        status.remotePassEntriesAvailable = answer.onWatch
         return status
     }
 
