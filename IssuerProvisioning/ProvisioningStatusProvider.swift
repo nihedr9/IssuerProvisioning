@@ -1,5 +1,5 @@
 public import Dispatch // For the times in the public API.
-public import PassKit // For the pass library, and the status type that Wallet expects.
+public import PassKit // For the pass library.
 
 /// Computes the status a Wallet extension returns from
 /// `PKIssuerProvisioningExtensionHandler.status(completion:)`.
@@ -55,7 +55,8 @@ public final class ProvisioningStatusProvider: Sendable {
         self.log = log
     }
 
-    /// Returns the status to pass to Wallet's completion handler.
+    /// Returns the status for Wallet. Pass its ``ProvisioningStatus/extensionStatus`` to the completion
+    /// handler.
     ///
     /// The call is synchronous. Wallet expects an answer within 100 ms of its request, so
     /// `lastDigits` should come from a local cache and never from the network.
@@ -81,7 +82,7 @@ public final class ProvisioningStatusProvider: Sendable {
         forLastDigits lastDigits: [String],
         requiresAuthentication: Bool,
         requestedAt: DispatchTime? = nil
-    ) -> PKIssuerProvisioningExtensionStatus {
+    ) -> ProvisioningStatus {
         let start = requestedAt ?? now()
         let answer = log.interval("Status") {
             availability(forLastDigits: lastDigits, deadline: start + watchCheckBudget)
@@ -94,11 +95,11 @@ public final class ProvisioningStatusProvider: Sendable {
             log.record(.late(milliseconds: duration))
         }
 
-        let status = PKIssuerProvisioningExtensionStatus()
-        status.requiresAuthentication = requiresAuthentication
-        status.passEntriesAvailable = answer.onDevice
-        status.remotePassEntriesAvailable = answer.onWatch
-        return status
+        return ProvisioningStatus(
+            passEntriesAvailable: answer.onDevice,
+            remotePassEntriesAvailable: answer.onWatch,
+            requiresAuthentication: requiresAuthentication
+        )
     }
 
     private func availability(

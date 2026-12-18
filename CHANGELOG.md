@@ -6,7 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 First version.
 
-- `ProvisioningStatusProvider` returns the status of a Wallet extension from the last digits of the issuer's cards.
+- `ProvisioningStatusProvider` returns a `ProvisioningStatus` from the last digits of the issuer's cards. It is a `Sendable` value, and its `extensionStatus` is the `PKIssuerProvisioningExtensionStatus` that Wallet expects.
 - Separate answers for the iPhone or iPad, and for the Apple Watch.
 - Entries that cannot be used, such as a full card number, are ignored and reported in the device log without their digits.
 - No Apple Watch check starts 50 ms after Wallet's request, to protect Wallet's 100 ms limit. The customer can give the time of the request and change the 50 ms.

@@ -70,17 +70,19 @@ The closure can return the same instance each time, if your test makes one reque
 
 ### Compare the answer
 
-`PKIssuerProvisioningExtensionStatus` does not compare its values: two statuses with the same values are not equal. Compare each property instead:
+The status is a value, so compare it whole:
 
 ```swift
-#expect(status.passEntriesAvailable)
-#expect(!status.remotePassEntriesAvailable)
-#expect(status.requiresAuthentication)
+#expect(status == ProvisioningStatus(
+    passEntriesAvailable: true,
+    remotePassEntriesAvailable: false,
+    requiresAuthentication: true
+))
 ```
 
 ### Test your handler
 
-To test your own `status(completion:)`, give the provider to your handler instead of creating it there, then call the method as Wallet does:
+To test your own `status(completion:)`, give the provider to your handler instead of creating it there, then call the method as Wallet does. Your handler gives Apple's `PKIssuerProvisioningExtensionStatus`, which does not compare its values, so check each property:
 
 ```swift
 var received: PKIssuerProvisioningExtensionStatus?

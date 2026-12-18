@@ -2,7 +2,7 @@
 
 A small iOS framework that helps card issuers answer `status(completion:)` in their Wallet extension (`PKIssuerProvisioningExtensionHandler`).
 
-It compares the last digits of the issuer's cards with the passes already in Wallet, and returns a `PKIssuerProvisioningExtensionStatus` that says whether a card can be added to the iPhone or iPad, and to the Apple Watch.
+It compares the last digits of the issuer's cards with the passes already in Wallet, and returns a `ProvisioningStatus` that says whether a card can be added to the iPhone or iPad, and to the Apple Watch. Its `extensionStatus` is the `PKIssuerProvisioningExtensionStatus` that Wallet expects.
 
 The extension itself is not part of this project.
 
@@ -18,11 +18,12 @@ final class IssuerExtensionHandler: PKIssuerProvisioningExtensionHandler {
     override func status(completion: @escaping (PKIssuerProvisioningExtensionStatus) -> Void) {
         let requestedAt = DispatchTime.now()
         let lastDigits = ["1234", "5678"] // Read these from your local cache.
-        completion(provider.status(
+        let status = provider.status(
             forLastDigits: lastDigits,
             requiresAuthentication: true,
             requestedAt: requestedAt
-        ))
+        )
+        completion(status.extensionStatus)
     }
 }
 ```
@@ -62,7 +63,8 @@ The app has no Wallet extension, because an extension needs Apple's entitlement.
 
 | Type | Role |
 |---|---|
-| `ProvisioningStatusProvider` | The public API, with its nested `LogLevel`. Builds the status |
+| `ProvisioningStatusProvider` | The entry point, with its nested `LogLevel`. Builds the status |
+| `ProvisioningStatus` | The answer, as a value. `extensionStatus` gives Apple's type |
 | `StatusLog`, `StatusEvent` | Write the events of the level chosen by the customer, and mark each step for Instruments |
 | `ValidatedLastDigits` | Cleans the input and counts what is wrong with it |
 | `ProvisioningEvaluator` | The rules, without PassKit |
@@ -73,7 +75,7 @@ The app has no Wallet extension, because an extension needs Apple's entitlement.
 
 **Threads.** Apple's documentation says a `PKPassLibrary` is not thread-safe and must be used on a single thread. The provider creates one for each request, on the thread of the request, and drops it at the end. Creating one takes about 0.3 ms once the process has created its first, which the provider does when it is created. Its other properties are constant, so the provider is `Sendable` without a lock, and can serve several requests at once.
 
-**Apple's status type.** The API returns `PKIssuerProvisioningExtensionStatus`, which is what Wallet expects. PassKit is an internal import everywhere else. A type of our own would hide PassKit completely, but customers would have to convert it, and they need PassKit anyway to subclass `PKIssuerProvisioningExtensionHandler`.
+**Our own status type.** `status(...)` returns `ProvisioningStatus`, a `Sendable` and `Equatable` value. Apple's `PKIssuerProvisioningExtensionStatus` is a mutable class that is neither: it cannot safely cross threads or tasks, and two statuses with the same values are not equal. The extension turns the value into Apple's type with `extensionStatus`, so apps and tests use the answer without PassKit, as the sample app does. PassKit stays in the public API only for `extensionStatus` and for the pass library of the initializer, and is an internal import everywhere else.
 
 **Testable by customers.** The initializer accepts the pass library to use, so a bank can test its handler with its own passes. See [Testing your extension](IssuerProvisioning/IssuerProvisioning.docc/TestingYourExtension.md).
 

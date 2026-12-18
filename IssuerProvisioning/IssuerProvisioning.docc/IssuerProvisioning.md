@@ -6,7 +6,7 @@ Tell Wallet whether your users have cards to add to their iPhone, iPad or Apple 
 
 Before Wallet offers your app as a source of cards, it asks your Wallet extension one question: are there cards to add? Your extension answers with a [`PKIssuerProvisioningExtensionStatus`](https://developer.apple.com/documentation/passkit/pkissuerprovisioningextensionstatus).
 
-This framework prepares that answer. You give it the last digits of the user's cards. It compares them with the passes already in Wallet and returns the status.
+This framework prepares that answer. You give it the last digits of the user's cards. It compares them with the passes already in Wallet and returns a ``ProvisioningStatus``, whose ``ProvisioningStatus/extensionStatus`` is the type that Wallet expects.
 
 ```swift
 let provider = ProvisioningStatusProvider()
@@ -33,6 +33,7 @@ The framework collects and stores no data and does not use the network. Its log 
 
 - <doc:GettingStarted>
 - ``ProvisioningStatusProvider``
+- ``ProvisioningStatus``
 
 ### Understanding the answer
 

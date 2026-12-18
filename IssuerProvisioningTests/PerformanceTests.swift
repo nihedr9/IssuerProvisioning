@@ -136,7 +136,7 @@ struct PerformanceTests {
 
         // Same shape as `status(completion:)` in a customer's extension.
         func status(completion: (PKIssuerProvisioningExtensionStatus) -> Void) {
-            completion(provider.status(forLastDigits: lastDigits, requiresAuthentication: true))
+            completion(provider.status(forLastDigits: lastDigits, requiresAuthentication: true).extensionStatus)
         }
 
         let start = DispatchTime.now().uptimeNanoseconds

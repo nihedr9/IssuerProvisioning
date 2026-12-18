@@ -96,6 +96,33 @@ struct PublicAPITests {
         #expect(received?.requiresAuthentication == true)
     }
 
+    @Test("The status gives Wallet the same values, and compares by value", arguments: [false, true], [false, true])
+    func extensionStatus(onDevice: Bool, onWatch: Bool) {
+        for requiresAuthentication in [false, true] {
+            let status = ProvisioningStatus(
+                passEntriesAvailable: onDevice,
+                remotePassEntriesAvailable: onWatch,
+                requiresAuthentication: requiresAuthentication
+            )
+
+            let extensionStatus = status.extensionStatus
+
+            #expect(extensionStatus.passEntriesAvailable == onDevice)
+            #expect(extensionStatus.remotePassEntriesAvailable == onWatch)
+            #expect(extensionStatus.requiresAuthentication == requiresAuthentication)
+            #expect(status == ProvisioningStatus(
+                passEntriesAvailable: onDevice,
+                remotePassEntriesAvailable: onWatch,
+                requiresAuthentication: requiresAuthentication
+            ))
+            #expect(status != ProvisioningStatus(
+                passEntriesAvailable: !onDevice,
+                remotePassEntriesAvailable: onWatch,
+                requiresAuthentication: requiresAuthentication
+            ))
+        }
+    }
+
     @Test("Problems reach the device log, under the subsystem that Troubleshooting documents")
     func deviceLog() throws {
         let start = Date()
@@ -167,15 +194,15 @@ nonisolated final class LibraryRegistry: @unchecked Sendable {
 
 nonisolated final class StatusRegistry: @unchecked Sendable {
     private let lock = NSLock()
-    private var statuses: [PKIssuerProvisioningExtensionStatus] = []
+    private var statuses: [ProvisioningStatus] = []
 
-    var all: [PKIssuerProvisioningExtensionStatus] {
+    var all: [ProvisioningStatus] {
         lock.lock()
         defer { lock.unlock() }
         return statuses
     }
 
-    func append(_ status: PKIssuerProvisioningExtensionStatus) {
+    func append(_ status: ProvisioningStatus) {
         lock.lock()
         defer { lock.unlock() }
         statuses.append(status)

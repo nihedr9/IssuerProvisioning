@@ -9,10 +9,11 @@ nonisolated final class IssuerExtensionHandler: PKIssuerProvisioningExtensionHan
     override func status(completion: @escaping (PKIssuerProvisioningExtensionStatus) -> Void) {
         let requestedAt = DispatchTime.now()
         let lastDigits = ["1234", "5678"] // Read these from your local cache.
-        completion(provider.status(
+        let status = provider.status(
             forLastDigits: lastDigits,
             requiresAuthentication: true,
             requestedAt: requestedAt
-        ))
+        )
+        completion(status.extensionStatus)
     }
 }
