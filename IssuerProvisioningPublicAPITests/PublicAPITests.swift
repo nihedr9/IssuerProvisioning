@@ -53,7 +53,9 @@ struct PublicAPITests {
     @Test("Each request uses its own pass library, only on its own thread")
     nonisolated func oneLibraryPerRequest() {
         let libraries = LibraryRegistry()
-        let provider = ProvisioningStatusProvider(passLibrary: { libraries.make() })
+        // This test is about threads, not time: on a slow simulator, the default 50 ms budget could stop
+        // the Watch checks that it expects.
+        let provider = ProvisioningStatusProvider(passLibrary: { libraries.make() }, watchCheckBudget: .seconds(60))
         let statuses = StatusRegistry()
 
         // The requests overlap, because each read takes 5 ms.

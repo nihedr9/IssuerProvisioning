@@ -44,6 +44,7 @@ jobs:
         run: >
           xcodebuild test -quiet -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning
           -destination "$(Scripts/simulator.sh --oldest)" -derivedDataPath build/oldest
+          -resultBundlePath build/logs/oldest.xcresult
 
       # Customers who add the framework by its URL get the Swift package, not the Xcode project.
       - name: Test the Swift package
