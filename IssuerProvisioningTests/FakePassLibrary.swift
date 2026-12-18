@@ -3,7 +3,9 @@ import Foundation
 @testable import IssuerProvisioning
 
 /// An in-memory pass library that records how it is used.
-final class FakePassLibrary: PassLibraryReading {
+///
+/// The tests that use it make one request at a time, so it needs no lock.
+final class FakePassLibrary: PassLibraryReading, @unchecked Sendable {
     let isAvailable: Bool
     private let passes: [SecureElementPassSnapshot]
     private let addableIdentifiers: Set<String>
@@ -37,8 +39,16 @@ final class FakePassLibrary: PassLibraryReading {
         self.checkTime = checkTime
     }
 
-    func makeProvider(log: StatusLog = StatusLog(level: .off)) -> ProvisioningStatusProvider {
-        ProvisioningStatusProvider(library: self, now: { self.now }, log: log)
+    func makeProvider(
+        log: StatusLog = StatusLog(level: .off),
+        watchCheckBudget: DispatchTimeInterval = .milliseconds(50)
+    ) -> ProvisioningStatusProvider {
+        ProvisioningStatusProvider(
+            makeLibrary: { self },
+            watchCheckBudget: watchCheckBudget,
+            now: { self.now },
+            log: log
+        )
     }
 
     func secureElementPasses() -> [SecureElementPassSnapshot] {
@@ -52,6 +62,26 @@ final class FakePassLibrary: PassLibraryReading {
         checkedIdentifiers.append(primaryAccountIdentifier)
         now = now + checkTime
         return addableIdentifiers.contains(primaryAccountIdentifier)
+    }
+}
+
+/// Collects the events that a provider records.
+final class EventRecorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var recorded: [StatusEvent] = []
+
+    var events: [StatusEvent] {
+        lock.lock()
+        defer { lock.unlock() }
+        return recorded
+    }
+
+    var messages: [String] { events.map(\.message) }
+
+    func append(_ event: StatusEvent) {
+        lock.lock()
+        defer { lock.unlock() }
+        recorded.append(event)
     }
 }
 

@@ -1,15 +1,19 @@
 internal import PassKit
 
 /// Connects the framework to `PKPassLibrary`. It contains no decision rules.
+///
+/// Apple requires each `PKPassLibrary` to be used on a single thread, so the provider creates one
+/// for each request and drops it at the end.
 struct PassKitLibrary: PassLibraryReading {
     private let library: PKPassLibrary
 
-    init(library: PKPassLibrary = PKPassLibrary()) {
+    init(library: PKPassLibrary) {
         self.library = library
     }
 
     var isAvailable: Bool {
-        PKPassLibrary.isPassLibraryAvailable()
+        // Asked of the library's own class, so that a subclass in a customer's tests can answer.
+        type(of: library).isPassLibraryAvailable()
     }
 
     func secureElementPasses() -> [SecureElementPassSnapshot] {

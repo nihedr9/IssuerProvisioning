@@ -15,9 +15,11 @@ The framework explains its answers in the device log. The messages never contain
 | Level | What it adds |
 |---|---|
 | ``ProvisioningStatusProvider/LogLevel/off`` | Nothing is written. |
-| ``ProvisioningStatusProvider/LogLevel/error`` (default) | Problems, such as an ignored entry. |
+| ``ProvisioningStatusProvider/LogLevel/error`` (default) | Problems, such as an ignored entry or a late answer. |
 | ``ProvisioningStatusProvider/LogLevel/info`` | The answer to each call, and the time it took. |
-| ``ProvisioningStatusProvider/LogLevel/debug`` | The number of passes the extension can see, and each Watch check. |
+| ``ProvisioningStatusProvider/LogLevel/debug`` | The number of passes the extension can see, and each Watch check, with their durations. |
+
+Every level except `off` also marks the steps of each request for Instruments. See <doc:AnsweringInTime>.
 
 ### Problems reported in the log
 
@@ -27,7 +29,8 @@ The framework explains its answers in the device log. The messages never contain
 | `as long as a full card number` | Pass only the last digits. |
 | `fewer than 4 digits` | Store the digits as strings, so that `0123` does not become `123`. The entry is still used. |
 | `no pass library` | Nothing to fix: this device does not have Wallet. |
-| `Out of time` | Wallet was slow, so some cards were not checked for the Apple Watch. See <doc:AnsweringInTime>. |
+| `Out of time` | PassKit was slow, so some cards were not checked for the Apple Watch. See <doc:AnsweringInTime>. |
+| `later than Wallet's limit` | Wallet probably ignored this answer. Compare the durations at the level `debug`, and see <doc:AnsweringInTime>. |
 
 ### Problems without a message
 
@@ -37,3 +40,4 @@ The framework explains its answers in the device log. The messages never contain
 | Wallet never shows your app | The entitlement is missing, the extension answered too late, or no card can be added. See <doc:AnsweringInTime>. |
 | Your app is missing from the Watch app | The card may not be on the iPhone yet. See <doc:HowTheStatusIsDecided>. |
 | The extension crashes at launch with `Library not loaded` | The framework is not embedded in the app. See <doc:GettingStarted>. |
+| The App Store refuses the upload with `Inconsistent arm64e support` | The app embeds the `arm64e` XCFramework but does not enable pointer authentication. Use the other XCFramework. See <doc:GettingStarted>. |

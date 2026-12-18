@@ -19,7 +19,8 @@ The framework only answers this first question. Your extension still lists the c
 
 - iOS 15 or later, on iPhone and iPad.
 - Swift. The framework cannot be called from Objective-C.
-- For the binary, the Xcode version it was built with, or a newer one.
+- For the XCFramework, the Xcode version it was built with, or a newer one. Each release says which version it was built with.
+- For apps that enable pointer authentication (`arm64e`), the separate `arm64e` XCFramework.
 - In your extension, the Wallet capability and Apple's provisioning entitlement.
 
 ### Privacy
@@ -38,6 +39,7 @@ The framework collects and stores no data and does not use the network. Its log 
 - <doc:HowTheStatusIsDecided>
 - <doc:AnsweringInTime>
 
-### Solving problems
+### Testing and solving problems
 
+- <doc:TestingYourExtension>
 - <doc:Troubleshooting>

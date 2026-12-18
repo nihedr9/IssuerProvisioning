@@ -2,29 +2,43 @@ internal import Foundation
 
 /// The last digits that can be used, and what was wrong with the others.
 ///
-/// The warnings say how many entries are wrong and why. They never contain an entry, because the
-/// provider writes them to the device log.
+/// A problem only says how many entries it concerns, never which ones, because the provider writes
+/// it to the device log.
 struct ValidatedLastDigits: Equatable, Sendable {
+    struct Problem: Equatable, Sendable {
+        enum Kind: Sendable {
+            /// Ignored: empty, or contains something other than the digits 0 to 9.
+            case notDigits
+            /// Ignored: as long as a full card number.
+            case fullCardNumber
+            /// Used, but shorter than usual. A leading zero may have been lost.
+            case short
+        }
+
+        let kind: Kind
+        let count: Int
+    }
+
     /// A full card number never matches a pass, so the card would always look missing from Wallet.
-    private static let shortestCardNumber = 12
+    static let shortestCardNumber = 12
 
     /// Apple says a suffix generally has four or five digits. Shorter entries are still used,
     /// because Apple does not give a minimum.
-    private static let usualSuffixLength = 4
+    static let usualSuffixLength = 4
 
     let suffixes: Set<String>
-    let warnings: [String]
+    let problems: [Problem]
 
     init(_ entries: [String]) {
         var suffixes: Set<String> = []
-        var invalid = 0, tooLong = 0, short = 0
+        var notDigits = 0, fullCardNumbers = 0, short = 0
 
         for entry in entries {
             let digits = entry.trimmingCharacters(in: .whitespacesAndNewlines)
             if !Self.containsOnlyDigits(digits) {
-                invalid += 1
+                notDigits += 1
             } else if digits.count >= Self.shortestCardNumber {
-                tooLong += 1
+                fullCardNumbers += 1
             } else {
                 if digits.count < Self.usualSuffixLength { short += 1 }
                 suffixes.insert(digits)
@@ -32,13 +46,12 @@ struct ValidatedLastDigits: Equatable, Sendable {
         }
 
         self.suffixes = suffixes
-        warnings = [
-            (invalid, "entries ignored: only the digits 0 to 9 are accepted."),
-            (tooLong, "entries ignored: as long as a full card number. Pass only the last digits."),
-            (short, "entries have fewer than \(Self.usualSuffixLength) digits: check that a leading zero was not lost."),
+        problems = [
+            Problem(kind: .notDigits, count: notDigits),
+            Problem(kind: .fullCardNumber, count: fullCardNumbers),
+            Problem(kind: .short, count: short),
         ]
-        .filter { count, _ in count > 0 }
-        .map { count, problem in "\(count) of \(entries.count) \(problem)" }
+        .filter { $0.count > 0 }
     }
 
     /// Compares bytes, because some characters that are not digits sort between "0" and "9".

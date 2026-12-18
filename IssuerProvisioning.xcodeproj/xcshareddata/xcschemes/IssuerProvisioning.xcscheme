@@ -35,6 +35,20 @@
                ReferencedContainer = "container:IssuerProvisioning.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7D0CC0000000000000000022"
+               BuildableName = "IssuerProvisioningPublicAPITests.xctest"
+               BlueprintName = "IssuerProvisioningPublicAPITests"
+               ReferencedContainer = "container:IssuerProvisioning.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "7B9D320524D841007FF8A2A1"
                BuildableName = "IssuerProvisioningTests.xctest"
                BlueprintName = "IssuerProvisioningTests"
+               ReferencedContainer = "container:IssuerProvisioning.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7D0CC0000000000000000022"
+               BuildableName = "IssuerProvisioningPublicAPITests.xctest"
+               BlueprintName = "IssuerProvisioningPublicAPITests"
                ReferencedContainer = "container:IssuerProvisioning.xcodeproj">
             </BuildableReference>
          </TestableReference>

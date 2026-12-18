@@ -1,7 +1,11 @@
 name: Documentation
 
 # Publishes the documentation of each released version to GitHub Pages.
-# Enable it once in the repository: Settings > Pages > Source: GitHub Actions.
+# Enable it once in the repository:
+# 1. Settings > Pages > Source: GitHub Actions.
+# 2. Settings > Environments > github-pages > Deployment branches and tags: add a rule for tags
+#    named *.*.*. Otherwise the environment only accepts the default branch, and the deployment
+#    of a tag fails.
 on:
   push:
     tags: ["*.*.*"]

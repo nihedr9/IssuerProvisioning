@@ -7,9 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7D0CC0000000000000000008 /* DocumentedHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0CC0000000000000000007 /* DocumentedHandlerTests.swift */; };
+		7D0CC0000000000000000012 /* PassKitStubs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0CC0000000000000000011 /* PassKitStubs.swift */; };
+		7D0CC0000000000000000014 /* PublicAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0CC0000000000000000013 /* PublicAPITests.swift */; };
+		7D0CC0000000000000000016 /* DocumentedHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0CC0000000000000000015 /* DocumentedHandler.swift */; };
+		7D0CC0000000000000000017 /* IssuerProvisioning.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB25AA3889098A26256DC0BC /* IssuerProvisioning.framework */; };
+		7D0CC0000000000000000018 /* IssuerProvisioning.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DB25AA3889098A26256DC0BC /* IssuerProvisioning.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1A3ED1299A0452008B981C8E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4870C8CCD4C76FD78E86C101 /* PrivacyInfo.xcprivacy */; };
 		24BB74D27462346A2D92D1AC /* ProvisioningStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EF6622098B3E1FC37E8812 /* ProvisioningStatusTests.swift */; };
-		29583E9114FE22C9B4EF8A32 /* PassKitLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B65C793559C7FC0E9FFC2F4 /* PassKitLibraryTests.swift */; };
 		5A7679B64DCD6F5B6C9A46F1 /* IssuerProvisioning.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DB25AA3889098A26256DC0BC /* IssuerProvisioning.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		7D0CC0000000000000000002 /* IssuerProvisioning.docc in Sources */ = {isa = PBXBuildFile; fileRef = 7D0CC0000000000000000001 /* IssuerProvisioning.docc */; };
 		7D0CC0000000000000000004 /* StatusLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0CC0000000000000000003 /* StatusLog.swift */; };
@@ -26,6 +31,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		7D0CC0000000000000000019 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F924795E30CECA8E77112303 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B6E49431A731D1EFED87241;
+			remoteInfo = IssuerProvisioning;
+		};
 		8EF71B26723D5A1B9A157422 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F924795E30CECA8E77112303 /* Project object */;
@@ -36,6 +48,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		7D0CC0000000000000000025 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				7D0CC0000000000000000018 /* IssuerProvisioning.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FA9FE7BA185F2F630F4F178A /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -50,6 +73,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		7D0CC0000000000000000007 /* DocumentedHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentedHandlerTests.swift; sourceTree = "<group>"; };
+		7D0CC0000000000000000010 /* IssuerProvisioningPublicAPITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IssuerProvisioningPublicAPITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D0CC0000000000000000011 /* PassKitStubs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassKitStubs.swift; sourceTree = "<group>"; };
+		7D0CC0000000000000000013 /* PublicAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicAPITests.swift; sourceTree = "<group>"; };
+		7D0CC0000000000000000015 /* DocumentedHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentedHandler.swift; sourceTree = "<group>"; };
 		0AEF60952290D2605288A34C /* ProvisioningStatusProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisioningStatusProvider.swift; sourceTree = "<group>"; };
 		163BDA3B7608E8D011FE3CA9 /* PassLibraryReading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassLibraryReading.swift; sourceTree = "<group>"; };
 		19B6917FF698C6F820B5E7C4 /* IssuerProvisioningTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IssuerProvisioningTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -58,7 +86,6 @@
 		4868210CFD3142FB904FAE9F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		4870C8CCD4C76FD78E86C101 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		52D2759E9B325444A175D4DF /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
-		5B65C793559C7FC0E9FFC2F4 /* PassKitLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassKitLibraryTests.swift; sourceTree = "<group>"; };
 		62D314189D43CD4E763DE5B3 /* ValidatedLastDigitsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidatedLastDigitsTests.swift; sourceTree = "<group>"; };
 		7D0CC0000000000000000001 /* IssuerProvisioning.docc */ = {isa = PBXFileReference; lastKnownFileType = folder.documentationcatalog; path = IssuerProvisioning.docc; sourceTree = "<group>"; };
 		7D0CC0000000000000000003 /* StatusLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusLog.swift; sourceTree = "<group>"; };
@@ -71,6 +98,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		7D0CC0000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D0CC0000000000000000017 /* IssuerProvisioning.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8153137C7C78A578C5BE13CD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -82,6 +117,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7D0CC0000000000000000021 /* IssuerProvisioningPublicAPITests */ = {
+			isa = PBXGroup;
+			children = (
+				7D0CC0000000000000000015 /* DocumentedHandler.swift */,
+				7D0CC0000000000000000011 /* PassKitStubs.swift */,
+				7D0CC0000000000000000013 /* PublicAPITests.swift */,
+			);
+			path = IssuerProvisioningPublicAPITests;
+			sourceTree = "<group>";
+		};
 		221C5B7604A065DA01E40F0C /* IssuerProvisioning */ = {
 			isa = PBXGroup;
 			children = (
@@ -101,7 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				4620DCA13BEEFD54A69E27DB /* FakePassLibrary.swift */,
-				5B65C793559C7FC0E9FFC2F4 /* PassKitLibraryTests.swift */,
+				7D0CC0000000000000000007 /* DocumentedHandlerTests.swift */,
 				52D2759E9B325444A175D4DF /* PerformanceTests.swift */,
 				92EF6622098B3E1FC37E8812 /* ProvisioningStatusTests.swift */,
 				7D0CC0000000000000000005 /* StatusLogTests.swift */,
@@ -117,6 +162,7 @@
 				4868210CFD3142FB904FAE9F /* README.md */,
 				221C5B7604A065DA01E40F0C /* IssuerProvisioning */,
 				54BD24047547043C491907AB /* IssuerProvisioningTests */,
+				7D0CC0000000000000000021 /* IssuerProvisioningPublicAPITests */,
 				FB5E64DFCABA67C7F1E1131A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -126,6 +172,7 @@
 			children = (
 				DB25AA3889098A26256DC0BC /* IssuerProvisioning.framework */,
 				19B6917FF698C6F820B5E7C4 /* IssuerProvisioningTests.xctest */,
+				7D0CC0000000000000000010 /* IssuerProvisioningPublicAPITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -133,6 +180,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		7D0CC0000000000000000022 /* IssuerProvisioningPublicAPITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D0CC0000000000000000026 /* Build configuration list for PBXNativeTarget "IssuerProvisioningPublicAPITests" */;
+			buildPhases = (
+				7D0CC0000000000000000023 /* Sources */,
+				7D0CC0000000000000000024 /* Frameworks */,
+				7D0CC0000000000000000025 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D0CC0000000000000000020 /* PBXTargetDependency */,
+			);
+			name = IssuerProvisioningPublicAPITests;
+			packageProductDependencies = (
+			);
+			productName = IssuerProvisioningPublicAPITests;
+			productReference = 7D0CC0000000000000000010 /* IssuerProvisioningPublicAPITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		7B9D320524D841007FF8A2A1 /* IssuerProvisioningTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 174B59E6075E200851E4EBDD /* Build configuration list for PBXNativeTarget "IssuerProvisioningTests" */;
@@ -201,6 +268,7 @@
 			targets = (
 				9B6E49431A731D1EFED87241 /* IssuerProvisioning */,
 				7B9D320524D841007FF8A2A1 /* IssuerProvisioningTests */,
+				7D0CC0000000000000000022 /* IssuerProvisioningPublicAPITests */,
 			);
 		};
 /* End PBXProject section */
@@ -217,6 +285,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7D0CC0000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D0CC0000000000000000016 /* DocumentedHandler.swift in Sources */,
+				7D0CC0000000000000000012 /* PassKitStubs.swift in Sources */,
+				7D0CC0000000000000000014 /* PublicAPITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1ABC87D3FFCAFE5CA34D8CF6 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -236,7 +314,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EB19470F7AD58D78C9559E8A /* FakePassLibrary.swift in Sources */,
-				29583E9114FE22C9B4EF8A32 /* PassKitLibraryTests.swift in Sources */,
+				7D0CC0000000000000000008 /* DocumentedHandlerTests.swift in Sources */,
 				FCEB66C56456ACCD4A01FCE2 /* PerformanceTests.swift in Sources */,
 				24BB74D27462346A2D92D1AC /* ProvisioningStatusTests.swift in Sources */,
 				7D0CC0000000000000000006 /* StatusLogTests.swift in Sources */,
@@ -247,6 +325,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		7D0CC0000000000000000020 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B6E49431A731D1EFED87241 /* IssuerProvisioning */;
+			targetProxy = 7D0CC0000000000000000019 /* PBXContainerItemProxy */;
+		};
 		5042E0958B02D2AAFEC8DBE9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 9B6E49431A731D1EFED87241 /* IssuerProvisioning */;
@@ -255,6 +338,40 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		7D0CC0000000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nihedmajdoub.IssuerProvisioningPublicAPITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7D0CC0000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nihedmajdoub.IssuerProvisioningPublicAPITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		3881C992B06A2AB42A8D3B33 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -267,7 +384,6 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_POINTER_AUTHENTICATION = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -279,6 +395,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SUPPORTS_MACCATALYST = NO;
+				SWIFT_UPCOMING_FEATURE_INTERNAL_IMPORTS_BY_DEFAULT = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -356,7 +473,6 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_POINTER_AUTHENTICATION = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -368,6 +484,7 @@
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SUPPORTS_MACCATALYST = NO;
+				SWIFT_UPCOMING_FEATURE_INTERNAL_IMPORTS_BY_DEFAULT = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -445,7 +562,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -462,7 +579,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -477,6 +594,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		7D0CC0000000000000000026 /* Build configuration list for PBXNativeTarget "IssuerProvisioningPublicAPITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D0CC0000000000000000027 /* Debug */,
+				7D0CC0000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		174B59E6075E200851E4EBDD /* Build configuration list for PBXNativeTarget "IssuerProvisioningTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

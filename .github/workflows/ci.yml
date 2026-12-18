@@ -17,26 +17,44 @@ jobs:
   check:
     name: Xcode ${{ matrix.xcode }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
           - runner: xcode-27
             xcode: "27.2"
+          # Releases are built with this major version. See Scripts/build-xcframework.sh.
           - runner: macos-26
             xcode: "26.6"
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
     steps:
-      # Pinned to a commit, because a tag can be moved to other code.
+      # Pinned to commits, because a tag can be moved to other code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # The release script, without the release: tests, builds, documentation and content checks.
-      - name: Test, build and check the XCFramework
+      # The release script, without the release: tests in Debug and Release, builds, documentation
+      # and content checks.
+      - name: Test, build and check the XCFrameworks
         run: Scripts/build-xcframework.sh --rehearsal
+
+      # The framework supports iOS 15. The runner may not have it, so the tests also run on the oldest
+      # iOS it has.
+      - name: Test on the oldest iOS simulator of the runner
+        run: >
+          xcodebuild test -quiet -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning
+          -destination "$(Scripts/simulator.sh --oldest)" -derivedDataPath build/oldest
+
+      # Customers who add the framework by its URL get the Swift package, not the Xcode project.
+      - name: Test the Swift package
+        run: Scripts/test-package.sh
+
+      - name: Build the Swift package for devices
+        run: >
+          swift build -Xswiftc -warnings-as-errors
+          --triple arm64-apple-ios15.0 --sdk "$(xcrun --sdk iphoneos --show-sdk-path)"
 
       # The sample uses the framework as a customer does: embedded in an app, with the public API only.
       - name: Build the sample app
@@ -44,8 +62,10 @@ jobs:
           xcodebuild build -quiet -project Sample/IssuerSample.xcodeproj -scheme IssuerSample
           -destination "generic/platform=iOS Simulator"
 
-      # Customers who add the framework by its URL get the Swift package, not the Xcode project.
-      - name: Build the Swift package
-        run: >
-          swift build -Xswiftc -warnings-as-errors
-          --triple arm64-apple-ios15.0 --sdk "$(xcrun --sdk iphoneos --show-sdk-path)"
+      - name: Keep the logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-xcode-${{ matrix.xcode }}
+          path: build/logs
+          if-no-files-found: ignore

@@ -1,4 +1,3 @@
-import PassKit
 import SwiftUI
 
 struct StatusView: View {
@@ -10,6 +9,10 @@ struct StatusView: View {
                 inputSection
                 Section {
                     Button("Get status") { model.getStatus() }
+                        .disabled(model.isWorking)
+                    if model.isWorking {
+                        ProgressView()
+                    }
                 }
                 if let status = model.status {
                     resultSection(status)
@@ -33,7 +36,7 @@ struct StatusView: View {
         }
     }
 
-    private func resultSection(_ status: PKIssuerProvisioningExtensionStatus) -> some View {
+    private func resultSection(_ status: StatusModel.Status) -> some View {
         Section {
             row("Card to add on this device", "passEntriesAvailable", status.passEntriesAvailable)
             row("Card to add on Apple Watch", "remotePassEntriesAvailable", status.remotePassEntriesAvailable)
