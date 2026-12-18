@@ -1,7 +1,8 @@
+import IssuerProvisioning
 import SwiftUI
 
 struct StatusView: View {
-    @StateObject private var model = StatusModel()
+    @State private var model = StatusModel()
     @FocusState private var isEditingDigits: Bool
 
     var body: some View {
@@ -42,7 +43,7 @@ struct StatusView: View {
         }
     }
 
-    private func resultSection(_ status: StatusModel.Status) -> some View {
+    private func resultSection(_ status: ProvisioningStatus) -> some View {
         Section {
             row("Card to add on this device", "passEntriesAvailable", status.passEntriesAvailable)
             row("Card to add on Apple Watch", "remotePassEntriesAvailable", status.remotePassEntriesAvailable)

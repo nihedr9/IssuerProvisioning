@@ -52,7 +52,7 @@ To read it with its links, choose Product > Build Documentation in Xcode, or ope
 
 ## Sample app
 
-`Sample/IssuerSample.xcodeproj` is a small app that embeds the framework from its sources. Enter the last digits of some cards to see the status the framework returns.
+`Sample/IssuerSample.xcodeproj` is a small SwiftUI app for iOS 17 or later that embeds the framework from its sources. Enter the last digits of some cards to see the status the framework returns.
 
 1. Close `IssuerProvisioning.xcodeproj` if it is open. Xcode loads a project in one window at a time.
 2. Open `Sample/IssuerSample.xcodeproj` and run it in a simulator. For a device, first choose your team under Signing & Capabilities.

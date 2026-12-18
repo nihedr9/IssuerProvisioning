@@ -1,6 +1,5 @@
-import Combine
 import IssuerProvisioning
-import PassKit
+import Observation
 
 /// Uses the framework the way a Wallet extension does: one provider, kept as a property, and one call
 /// per request.
@@ -9,29 +8,23 @@ import PassKit
 /// the system does not call on the main thread. That extension needs an entitlement from Apple, so
 /// this app calls the framework directly, away from the main thread too.
 @MainActor
-final class StatusModel: ObservableObject {
-    /// The values of a status, which can leave the task that computed it.
-    struct Status: Sendable {
-        let passEntriesAvailable: Bool
-        let remotePassEntriesAvailable: Bool
-        let requiresAuthentication: Bool
-    }
-
+@Observable
+final class StatusModel {
     // A change to the input hides the previous answer, which no longer matches it. The text field also
     // writes its unchanged text when it loses focus, which must not count as a change.
-    @Published var lastDigits = "1234, 5678" {
+    var lastDigits = "1234, 5678" {
         didSet { if lastDigits != oldValue { inputChanged() } }
     }
-    @Published var requiresAuthentication = true {
+    var requiresAuthentication = true {
         didSet { if requiresAuthentication != oldValue { inputChanged() } }
     }
-    @Published private(set) var status: Status?
-    @Published private(set) var isWorking = false
+    private(set) var status: ProvisioningStatus?
+    private(set) var isWorking = false
 
     // PassKit can take seconds to answer the first time on a simulator that has just started, so it is
     // never used on the main thread. Even creating the provider takes several milliseconds.
     private let provider = Task.detached { ProvisioningStatusProvider(logLevel: .debug) }
-    private var request = 0
+    @ObservationIgnored private var request = 0
 
     func getStatus() {
         request += 1
@@ -42,13 +35,9 @@ final class StatusModel: ObservableObject {
 
         Task {
             let provider = await provider.value
+            // The status is a value, so it can leave the background task.
             let status = await Task.detached {
-                let status = provider.status(forLastDigits: lastDigits, requiresAuthentication: requiresAuthentication)
-                return Status(
-                    passEntriesAvailable: status.passEntriesAvailable,
-                    remotePassEntriesAvailable: status.remotePassEntriesAvailable,
-                    requiresAuthentication: status.requiresAuthentication
-                )
+                provider.status(forLastDigits: lastDigits, requiresAuthentication: requiresAuthentication)
             }.value
 
             // An answer to an older input or request is dropped.
