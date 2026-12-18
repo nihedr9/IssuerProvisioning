@@ -22,11 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Releases are built with this version. See Scripts/build-xcframework.sh.
           - runner: xcode-27
-            xcode: "27.2"
-          # Releases are built with this major version. See Scripts/build-xcframework.sh.
-          - runner: macos-26
-            xcode: "26.6"
+            xcode: "27.3"
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
     steps:

@@ -18,4 +18,4 @@ First version.
 - DocC documentation.
 - Privacy manifest: no data collected, no tracking.
 - iOS 15 or later. Can be used in app extensions.
-- Two signed XCFrameworks: `arm64` for most apps, and `arm64e` for apps that enable pointer authentication. Built with Xcode 26.
+- Two signed XCFrameworks: `arm64` for most apps, and `arm64e` for apps that enable pointer authentication. Built with Xcode 27.3.

@@ -34,7 +34,7 @@ Add the framework with Swift Package Manager, or download the signed XCFramework
 Requirements:
 
 - iOS 15 or later, on iPhone and iPad. Swift only.
-- For the XCFramework, the Xcode version it was built with, or a newer one. Releases are built with Xcode 26.
+- For the XCFramework, the Xcode version it was built with, or a newer one. Releases are built with Xcode 27.3.
 - Apps that enable pointer authentication (`arm64e`) use the separate `arm64e` XCFramework.
 
 ## Documentation
@@ -172,7 +172,7 @@ xcodebuild test -project IssuerProvisioning.xcodeproj -scheme IssuerProvisioning
 
 `Scripts/test-package.sh` runs the same tests through the Swift package.
 
-GitHub Actions runs [ci.yml](.github/workflows/ci.yml) for every push to `main` and every pull request, with Xcode 27.2 and 26.6. It runs the tests in Debug and in Release, on the newest and the oldest simulator of the runner, through the project and the package. It also rehearses the release and builds the sample app. When a run fails, its logs are attached to it.
+GitHub Actions runs [ci.yml](.github/workflows/ci.yml) for every push to `main` and every pull request, with Xcode 27.3, the version releases are built with. It runs the tests in Debug and in Release, on the newest and the oldest simulator of the runner, through the project and the package. It also rehearses the release and builds the sample app. When a run fails, its logs are attached to it.
 
 The tests target iOS 15, but the runners only have recent simulators. Before a release, run them once on the oldest iOS you can install.
 
@@ -191,7 +191,7 @@ Version numbers follow [Semantic Versioning](https://semver.org):
 1. Set `MARKETING_VERSION`, describe the version in `CHANGELOG.md`, commit and push.
 2. Wait for CI to pass on this commit.
 3. Tag the commit with the version number, for example `git tag -a 1.0.0 -m 1.0.0`. With a signing key, use `git tag -s` so that customers can check who released it.
-4. Select Xcode 26 with `xcode-select`, and run the script with your signing certificate:
+4. Select Xcode 27.3 with `xcode-select`, and run the script with your signing certificate:
 
 ```bash
 Scripts/build-xcframework.sh --identity "<certificate name or SHA-1>"
@@ -204,7 +204,7 @@ Scripts/build-xcframework.sh --identity "<certificate name or SHA-1>"
 gh release create 1.0.0 --verify-tag --notes "See CHANGELOG.md" build/release/1.0.0/*.zip build/release/1.0.0/SHA256SUMS
 ```
 
-The script refuses to release when CI has not passed on the commit, when the commit has no tag or uncommitted changes, with a beta Xcode or another version than Xcode 26, and when the version was already built. It runs the tests in Debug and in Release, builds both XCFrameworks and the documentation, checks their content, signs them and writes them to `build/release/<version>` with their SHA-256 checksums.
+The script refuses to release when CI has not passed on the commit, when the commit has no tag or uncommitted changes, with a beta Xcode or another version than Xcode 27.3, and when the version was already built. It runs the tests in Debug and in Release, builds both XCFrameworks and the documentation, checks their content, signs them and writes them to `build/release/<version>` with their SHA-256 checksums.
 
 Sign every version with the same team: Xcode stops a customer's build when the signer changes.
 

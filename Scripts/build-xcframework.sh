@@ -6,9 +6,9 @@
 set -euo pipefail
 
 readonly NAME="IssuerProvisioning"
-# Customers need the Xcode a binary was built with, or a newer one. Releases are built with the oldest
-# major version that CI tests, so that the most customers can use them.
-readonly RELEASE_XCODE_MAJOR=26
+# Customers need the Xcode a binary was built with, or a newer one. Releases are built with the Xcode
+# version that CI tests, so that the released binary comes from the compiler that was tested.
+readonly RELEASE_XCODE="27.3"
 # The framework's own tests, and the tests of its public API.
 readonly TEST_TARGETS=2
 
@@ -110,8 +110,8 @@ else
     license="$(plutil -extract licenseType raw "$(xcode-select -p)/../Resources/LicenseInfo.plist" 2>/dev/null)" \
         || fail "cannot tell whether this Xcode is a beta"
     [ "$license" != "Beta" ] || fail "this Xcode is a beta. Select a release version with xcode-select"
-    [ "${xcode_version%%.*}" = "$RELEASE_XCODE_MAJOR" ] \
-        || fail "this is Xcode $xcode_version. Build releases with Xcode $RELEASE_XCODE_MAJOR, so that customers on Xcode $RELEASE_XCODE_MAJOR can use them"
+    [ "$xcode_version" = "$RELEASE_XCODE" ] \
+        || fail "this is Xcode $xcode_version. Build releases with Xcode $RELEASE_XCODE, the version that CI tests"
 
     # The release must be the code that CI tested.
     command -v gh > /dev/null || fail "the GitHub CLI (gh) is needed to check that CI passed on this commit"
